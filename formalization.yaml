@@ -124,17 +124,18 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
-  - title: "Generalized Signed Catalan Equation over the Gaussian Integers"
-    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000233&version=1"
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000233&version=1"
+    relationship: "other"
     note: >-
-      Companion dependency-free Lean 4 (v4.37.1) formalization over Z[i] by
-      Wenhan Xie (PALOMAR-2026-12-24-000233, Zenodo DOI 10.5281/zenodo.25608569,
-      hexagon:2612.07282).
-  - title: "Generalized Signed Catalan Equation over the Eisenstein Integers"
-    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000093&version=2"
+      Companion dependency-free Lean 4 (v4.37.1) formalization of the generalized
+      signed Catalan equation over Z[i] by Wenhan Xie (PALOMAR-2026-12-24-000233,
+      Zenodo DOI 10.5281/zenodo.25608569, hexagon:2612.07282).
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000093&version=2"
+    relationship: "other"
     note: >-
-      Companion dependency-free Lean 4 (v4.37.1) formalization over Z[zeta_3] by
-      Wenhan Xie (PALOMAR-2026-12-22-000093 version 2, Zenodo DOI 10.5281/zenodo.25600132,
+      Companion dependency-free Lean 4 (v4.37.1) formalization of the generalized
+      signed Catalan equation over Z[zeta_3] by Wenhan Xie
+      (PALOMAR-2026-12-22-000093 version 2, Zenodo DOI 10.5281/zenodo.25600132,
       hexagon:2612.05561).
 
 status:
