@@ -6,12 +6,14 @@
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-green.svg)](LICENSE)
 [![Manuscript: CC BY 4.0](https://img.shields.io/badge/Paper_License-CC_BY_4.0-lightgrey.svg)](paper/terai_conjecture_5mod8.pdf)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25627048.svg)](https://doi.org/10.5281/zenodo.25627048)
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-25-000208.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000208&version=1)
 [![Hexagon](https://img.shields.io/badge/Hexagon-2612.07743-purple)](https://hexagonmath.org/2612.07743)
 
 - **Author**: Wenhan Xie (Independent Researcher, Langfang, Hebei, China; `xiewenhan228@gmail.com`; ORCID: `0009-0003-1037-3361`)
 - **Toolchain**: `leanprover/lean4:v4.37.1` (`Lake 5.0.0`, 100% self-contained in core `Init`, zero Mathlib or third-party dependencies)
 - **Repository**: `https://github.com/xiewenhan228-create/terai-conjecture-lean4`
 - **Zenodo DOI**: [`10.5281/zenodo.25627048`](https://doi.org/10.5281/zenodo.25627048)
+- **Palomar Registry**: [`PALOMAR-2026-12-25-000208`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000208&version=1)
 - **Hexagon Preprint**: [`hexagon:2612.07743`](https://hexagonmath.org/2612.07743)
 - **Manuscript**: [`paper/terai_conjecture_5mod8.pdf`](paper/terai_conjecture_5mod8.pdf) (`pdfLaTeX` source in [`paper/main.tex`](paper/main.tex))
 
