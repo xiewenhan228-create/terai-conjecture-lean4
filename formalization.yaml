@@ -14,20 +14,28 @@ project:
     in pure core Lean 4 (importing only Init), we establish: (1) Gauss's second
     quadratic supplement in Z[zeta_8] and the universal exponent lock
     y == z == 2 (mod 4) across ALL primitive Pythagorean triples with c == 5 (mod 8)
-    and arbitrary prime-factor counts omega(b), omega(c) (Theorem 2.1); (2) exact
-    uniqueness at y = 2 and z = 2 (Propositions 3.2(1)-(2)); (3) complete
-    impossibility at z = 6 across all y >= 1 via Fermat-Pell infinite descent on
+    and no restriction on omega(b) or omega(c) (Theorem 2.1); (2) exact uniqueness
+    at y = 2 and z = 2 (Propositions 3.2(1)-(2)); (3) impossibility at z = 6 across
+    all y >= 1 for every radical-non-degenerate triple (under RadicalNonDegenerate
+    b c, without invoking BHVLucas4kSpec) via Fermat-Pell infinite descent on
     3*v^2 - u^2 = 2 (Proposition 3.2(3)); (4) the odd-prime-power square-squeeze
     impossibility p^(2t) + 1 != p^(2*alpha) + Y^2 for all odd Y >= 3 (Lemma 4.1);
     and (5) unconditional radical non-degeneracy for all two-prime-power legs
     omega(b) <= 2 (b = p^alpha * q^beta, arbitrary composite c, Proposition 4.2)
-    and all cross-coprime two-prime-power composite hypotenuses
-    c = q1^(gamma1) * q2^(gamma2) with arbitrary (unrestricted) omega(b)
-    (Proposition 4.4). Under BHVLucas4kSpec, these yield the Master Radical
-    Criterion (Theorem 1.1) and resolve Terai's conjecture across all omega(b) <= 2
-    (Theorem 1.2, strictly generalizing Cao-Dong 1998 and Keskin-Siar 2021),
-    composite-hypotenuse arbitrary-omega(b) families (Theorem 1.3), and all
-    prime-power hypotenuses c = q^gamma == 5 (mod 8) (Corollary 1.4).
+    and for two-prime-power composite hypotenuses c = q1^(gamma1) * q2^(gamma2)
+    with primitive factor representations q1^(gamma1) = u1^2 + v1^2 and
+    q2^(gamma2) = u2^2 + v2^2 satisfying gcd(u1^2 - v1^2, u2*v2) =
+    gcd(u2^2 - v2^2, u1*v1) = 1 and Gaussian-product odd leg
+    b = |(u1^2 - v1^2)*(u2^2 - v2^2) - (2*u1*v1)*(2*u2*v2)|, with no upper-bound
+    hypothesis on omega(b) (Proposition 4.4). Under BHVLucas4kSpec, these yield the
+    Master Radical Criterion (Theorem 1.1), resolve Terai's conjecture for all
+    omega(b) <= 2 (Theorem 1.2, strictly generalizing Keskin-Siar 2021 and the
+    prime-power-leg branch of Cao-Dong 1998), resolve the Gaussian-product family
+    b = |(u1^2 - v1^2)*(u2^2 - v2^2) - (2*u1*v1)*(2*u2*v2)| for cross-coprime
+    composite hypotenuses c = q1^(gamma1) * q2^(gamma2) == 5 (mod 8) with no
+    upper-bound hypothesis on omega(b) (Theorem 1.3), and resolve all prime-power
+    hypotenuses c = q^gamma == 5 (mod 8) (Corollary 1.4, jointly with Theorem 1.2
+    recovering both branches of Cao-Dong 1998).
   authors:
     - "Wenhan Xie"
   license: "MIT"
@@ -67,8 +75,10 @@ sources:
       sequences U_n(P, Q), showing that no defective Lucas pair exists at any
       index n = 4k >= 20 (odd k >= 5). Isolated in Challenge.lean and Solution.lean
       as the explicit pure-proposition hypothesis parameter BHVLucas4kSpec on
-      Theorems 1.1-1.3 and Corollary 1.4, while k = 1 (z = 2) and k = 3 (z = 6) are
-      proved unconditionally in DiagonalAndLucas.lean without BHVLucas4kSpec.
+      Theorems 1.1-1.3 and Corollary 1.4, while k = 1 (z = 2) is proved
+      unconditionally for all c == 5 (mod 8) and k = 3 (z = 6) is proved
+      unconditionally under RadicalNonDegenerate b c in DiagonalAndLucas.lean
+      without invoking BHVLucas4kSpec.
     author_endorsement: "not-contacted"
   - title: "The Diophantine equation x^2 + q^m = p^n"
     authors:
@@ -91,8 +101,10 @@ sources:
     relationship: "extends"
     note: >-
       Proved Terai's conjecture for c == 5 (mod 8) when either b or c is an odd
-      prime power (recovered and strictly generalized here by Theorem 1.2 and
-      Corollary 1.4).
+      prime power; its prime-power-leg branch is strictly generalized by Theorem
+      1.2 (all omega(b) <= 2) and its prime-power-hypotenuse branch is recovered by
+      Corollary 1.4 (so Theorem 1.2 and Corollary 1.4 jointly recover and strictly
+      generalize both branches).
     author_endorsement: "not-contacted"
   - title: "On the Diophantine equation x^2 + b^y = c^z"
     authors:
@@ -104,8 +116,9 @@ sources:
     relationship: "extends"
     note: >-
       Proved Terai's conjecture when b == +-5 (mod 8) and c is prime, generalized
-      here to arbitrary prime-power hypotenuses (Corollary 1.4) and composite
-      hypotenuses (Theorems 1.1-1.3).
+      here to arbitrary prime-power hypotenuses c = q^gamma == 5 (mod 8)
+      (Corollary 1.4) and to composite hypotenuses under radical non-degeneracy
+      (Theorems 1.1-1.3).
     author_endorsement: "not-contacted"
   - title: "A Note on Terai's Conjecture Concerning the Exponential Diophantine Equation x^2 + b^y = c^z"
     authors:
@@ -117,10 +130,11 @@ sources:
     relationship: "extends"
     note: >-
       Proved Terai's conjecture for c == 5 (mod 8) when m + n = p and m - n = q
-      are two prime numbers (squarefree omega(b) = 2), generalized here to all
-      arbitrary prime-power legs b = p^alpha * q^beta (including adjacent legs
-      m - n = 1) in Theorem 1.2 and to arbitrary (unrestricted) omega(b) in
-      Theorems 1.1 and 1.3.
+      are two prime numbers (squarefree omega(b) = 2 with m - n >= 3), strictly
+      generalized in Theorem 1.2 to all two-prime-power legs b = p^alpha * q^beta
+      (including non-prime-power adjacent-leg cases m - n = 1 with omega(b) = 2 and
+      omega(c) >= 2) and complemented in Theorems 1.1 and 1.3 by families with no
+      upper-bound hypothesis on omega(b).
     author_endorsement: "not-contacted"
 
 related_formalizations:
@@ -142,21 +156,26 @@ status:
   scope: >-
     Seven theorems in Challenge.lean and Solution.lean (Theorem 2.1 universal
     exponent lock y == z == 2 mod 4, Propositions 3.2(1)-(2) y = 2 and z = 2
-    uniqueness, Proposition 3.2(3) z = 6 Fermat-Pell descent impossibility,
-    Lemma 4.1 odd-prime-power square-squeeze impossibility, Proposition 4.2
-    radical non-degeneracy for all omega(b) <= 2, and Proposition 4.4 radical
-    non-degeneracy for cross-coprime two-prime-power composite hypotenuses with
-    arbitrary (unrestricted) omega(b)), together with the internal Gaussian
-    diagonal/Lucas reduction (Theorem 3.1) and exponent divisibility lock b | k
-    for y >= 6 (Proposition 3.2(4)), are proved completely unconditionally in
-    pure core Lean 4 using only standard logical axioms (propext,
-    Classical.choice, Quot.sound). Four global Terai uniqueness theorems across
-    all positive integers x, y, z >= 1 (Theorem 1.1 Master Radical Criterion,
-    Theorem 1.2 all omega(b) <= 2, Theorem 1.3 composite-c arbitrary-omega(b)
-    family, and Corollary 1.4 prime-power c = q^gamma) are proved in pure core
-    Lean 4 in Solution.lean (zero Lean.ofReduceBool) as explicit conditional
-    implications from BHVLucas4kSpec (Bilu-Hanrot-Voutier 2001, Theorems 1.1
-    and 1.3).
+    uniqueness, Proposition 3.2(3) z = 6 Fermat-Pell descent impossibility under
+    RadicalNonDegenerate b c, Lemma 4.1 odd-prime-power square-squeeze
+    impossibility, Proposition 4.2 radical non-degeneracy for all omega(b) <= 2,
+    and Proposition 4.4 radical non-degeneracy for composite hypotenuses
+    c = q1^gamma1 * q2^gamma2 with cross-coprime factor representations
+    q1^gamma1 = u1^2 + v1^2, q2^gamma2 = u2^2 + v2^2 and Gaussian-product odd leg
+    b = |(u1^2 - v1^2)*(u2^2 - v2^2) - (2*u1*v1)*(2*u2*v2)|, with no upper-bound
+    hypothesis on omega(b)), together with the internal Gaussian diagonal/Lucas
+    reduction (Theorem 3.1) and exponent divisibility lock b | k for y >= 6
+    (Proposition 3.2(4)), are proved completely unconditionally in pure core
+    Lean 4 using only standard logical axioms (propext, Classical.choice,
+    Quot.sound). Four global Terai uniqueness theorems across all positive
+    integers x, y, z >= 1 (Theorem 1.1 Master Radical Criterion, Theorem 1.2 all
+    omega(b) <= 2, Theorem 1.3 Gaussian-product leg
+    b = |(u1^2 - v1^2)*(u2^2 - v2^2) - (2*u1*v1)*(2*u2*v2)| for cross-coprime
+    composite c = q1^gamma1 * q2^gamma2 == 5 (mod 8) with no upper-bound
+    hypothesis on omega(b), and Corollary 1.4 prime-power c = q^gamma == 5 (mod 8))
+    are proved in pure core Lean 4 in Solution.lean (zero Lean.ofReduceBool) as
+    explicit conditional implications from BHVLucas4kSpec (Bilu-Hanrot-Voutier
+    2001, Theorems 1.1 and 1.3).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -225,11 +244,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Unconditional equivalence x^2 + b^y = c^2 <=> x = a /\\ y = 2 for c ≡ 5 (mod 8)"
-    - source: "Proposition 3.2(3) (Unconditional impossibility at z = 6 across all y >= 1)"
+    - source: "Proposition 3.2(3) (Unconditional impossibility at z = 6 under RadicalNonDegenerate b c)"
       lean: "TeraiConjectureChallenge.chal_prop_z_eq_six"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional proof of x^2 + b^y != c^6 via Fermat-Pell descent on 3*v^2 - u^2 = 2"
+      note: "Unconditional proof of x^2 + b^y != c^6 for radical-non-degenerate triples via Fermat-Pell descent on 3*v^2 - u^2 = 2"
     - source: "Lemma 4.1 (Odd-prime-power square-squeeze lemma)"
       lean: "TeraiConjectureChallenge.chal_lemma_odd_prime_pow_sq_squeeze"
       module: "Challenge"
@@ -240,11 +259,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Unconditional discharge of RadicalNonDegenerate for b = p^alpha * q^beta"
-    - source: "Proposition 4.4 (Radical non-degeneracy for composite c = q1^gamma1 * q2^gamma2)"
+    - source: "Proposition 4.4 (Radical non-degeneracy for composite c = q1^gamma1 * q2^gamma2 and Gaussian-product leg b)"
       lean: "TeraiConjectureChallenge.chal_prop_radical_composite_c"
       module: "Challenge"
       status: "proved"
-      note: "Unconditional discharge of RadicalNonDegenerate for cross-coprime composite c with arbitrary omega(b)"
+      note: "Unconditional discharge of RadicalNonDegenerate for cross-coprime q1^gamma1 = u1^2 + v1^2, q2^gamma2 = u2^2 + v2^2 and b = |(u1^2-v1^2)(u2^2-v2^2) - (2u1v1)(2u2v2)|, with no upper-bound hypothesis on omega(b)"
     - source: "Theorem 1.1 (Master Radical-Obstruction Criterion for Terai's conjecture)"
       lean: "TeraiConjectureChallenge.chal_thm1_master_radical_terai"
       module: "Challenge"
@@ -255,11 +274,11 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "Conditional pure-kernel proof for b = p^alpha * q^beta under BHVLucas4kSpec"
-    - source: "Theorem 1.3 (Terai's conjecture for composite c = q1^gamma1 * q2^gamma2 with arbitrary omega(b))"
+    - source: "Theorem 1.3 (Terai's conjecture for composite c = q1^gamma1 * q2^gamma2 and Gaussian-product leg b)"
       lean: "TeraiConjectureChallenge.chal_thm3_composite_c_unbounded_omega_b_terai"
       module: "Challenge"
       status: "proved"
-      note: "Conditional pure-kernel proof for arbitrary omega(b) and composite c under BHVLucas4kSpec"
+      note: "Conditional pure-kernel proof under BHVLucas4kSpec for cross-coprime q1^gamma1 = u1^2 + v1^2, q2^gamma2 = u2^2 + v2^2 and b = |(u1^2-v1^2)(u2^2-v2^2) - (2u1v1)(2u2v2)|, imposing no upper-bound hypothesis on omega(b)"
     - source: "Corollary 1.4 (Terai's conjecture for prime-power c = q^gamma ≡ 5 mod 8)"
       lean: "TeraiConjectureChallenge.chal_cor4_prime_power_c_terai"
       module: "Challenge"

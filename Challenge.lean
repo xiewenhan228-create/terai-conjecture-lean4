@@ -11,11 +11,11 @@ stating 11 formal theorems:
 
 1. **Seven completely unconditional theorems** (`chal_thm_parity_lock_5mod8` through
    `chal_prop_radical_composite_c`): universal exponent lock `y ≡ z ≡ 2 (mod 4)` for all
-   `c ≡ 5 (mod 8)` (`ω(b)` and `ω(c)` arbitrary), unconditional uniqueness at `y = 2` and
-   `z = 2`, unconditional impossibility at `z = 6` across all `y ≥ 1`, the odd-prime-power
-   square-squeeze lemma `p^(2t) + 1 ≠ p^(2α) + Y²`, and unconditional radical non-degeneracy
-   for all two-prime-power legs `ω(b) ≤ 2` (`b = p^α q^β`) and composite two-prime-power
-   hypotenuses `c = q₁^{γ₁} q₂^{γ₂}` with unbounded `ω(b)`.
+   `c ≡ 5 (mod 8)` (`ω(b)`, `ω(c)` arbitrary), uniqueness at `y = 2` and `z = 2`, impossibility
+   at `z = 6` across all `y ≥ 1` under `RadicalNonDegenerate b c`, the square-squeeze lemma
+   `p^(2t) + 1 ≠ p^(2α) + Y²`, and radical non-degeneracy for all `ω(b) ≤ 2` (`b = p^α q^β`)
+   and for Gaussian-product legs `b = |(u₁² - v₁²)(u₂² - v₂²) - (2u₁v₁)(2u₂v₂)|` of
+   cross-coprime composite hypotenuses `c = q₁^{γ₁} q₂^{γ₂}` (no upper bound on `ω(b)`).
 2. **Four global Terai uniqueness theorems** (`chal_thm1_master_radical_terai`,
    `chal_thm2_omega_b_le_two_terai`, `chal_thm3_composite_c_unbounded_omega_b_terai`,
    `chal_cor4_prime_power_c_terai`), explicitly parameterized by `BHVLucas4kSpec`
@@ -129,9 +129,9 @@ theorem chal_prop_radical_omega_b_le_two {a b c p q α β : Nat}
     RadicalNonDegenerate b c := by
   sorry
 
-/-- **Proposition 4.4 (Unconditional)**: `RadicalNonDegenerate b c` holds automatically for
-    every Gaussian-product composite hypotenuse `c = q₁^{γ₁} * q₂^{γ₂}` (`q₁ ≠ q₂` odd primes)
-    satisfying cross-leg coprimality, with completely unbounded `ω(b)`. -/
+/-- **Proposition 4.4 (Unconditional)**: `RadicalNonDegenerate b c` holds for `c = q₁^{γ₁} * q₂^{γ₂}`
+    (`q₁^{γ₁} = u₁² + v₁²`, `q₂^{γ₂} = u₂² + v₂²` cross-coprime) and Gaussian-product odd leg
+    `b = |(u₁² - v₁²)(u₂² - v₂²) - (2u₁v₁)(2u₂v₂)|`, with no upper-bound hypothesis on `ω(b)`. -/
 theorem chal_prop_radical_composite_c
     {q1 q2 γ1 γ2 u1 v1 u2 v2 A1 A2 b c : Nat}
     (hq1 : IsNatPrime q1) (hq2 : IsNatPrime q2) (hq12 : q1 ≠ q2)
@@ -171,8 +171,8 @@ theorem chal_thm2_omega_b_le_two_terai
     x * x + b ^ y = c ^ z ↔ (x = a ∧ y = 2 ∧ z = 2) := by
   sorry
 
-/-- **Theorem 1.3 (Conditional on `BHVLucas4kSpec`)**: Resolution of Terai's conjecture for
-    composite two-prime-power hypotenuses `c = q₁^{γ₁} * q₂^{γ₂} ≡ 5 (mod 8)` with unbounded `ω(b)`. -/
+/-- **Theorem 1.3 (Conditional on `BHVLucas4kSpec`)**: Terai uniqueness for `c = q₁^{γ₁} * q₂^{γ₂} ≡ 5 (mod 8)`
+    and Gaussian-product leg `b = |(u₁²-v₁²)(u₂²-v₂²) - (2u₁v₁)(2u₂v₂)|` (no upper bound on `ω(b)`). -/
 theorem chal_thm3_composite_c_unbounded_omega_b_terai
     (hBHV : BHVLucas4kSpec) {a b c q1 q2 γ1 γ2 u1 v1 u2 v2 A1 A2 x y z : Nat}
     (hppt : IsPrimitivePythagorean a b c) (hc5 : Is5Mod8 c)

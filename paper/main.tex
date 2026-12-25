@@ -36,7 +36,7 @@
 
 % === Author & Repository Metadata Macros ===
 \newcommand{\PaperAuthor}{Wenhan Xie}
-\newcommand{\PaperAffiliation}{Independent Researcher, Langfang, Hebei, China}
+\newcommand{\PaperAffiliation}{Independent Researcher, Langfang, Hebei 065600, China}
 \newcommand{\PaperEmail}{xiewenhan228@gmail.com}
 \newcommand{\PaperORCID}{0009-0003-1037-3361}
 \newcommand{\RepoURL}{https://github.com/xiewenhan228-create/terai-conjecture-lean4}
@@ -54,12 +54,12 @@ Radical Obstruction, Arbitrary Prime-Factor Families, and Lean~4 Formalization}}
 \maketitle
 
 \begin{abstract}
-Let $(a, b, c)$ be a primitive Pythagorean triple ($a^2+b^2=c^2$, $\gcd(a,b)=1$, $2\mid a$). In 1993, Terai conjectured that $x^2+b^y=c^z$ has the unique positive integer solution $(x,y,z)=(a,2,2)$. For $c\equiv 5\pmod{8}$, prior results required a prime-power leg or hypotenuse, or restricted $b=(m+n)(m-n)=pq$ to two primes ($m-n\ge 3$). First, in dependency-free \texttt{Lean~4} (\texttt{v4.37.1}, $5{,}944$ lines, zero custom axioms), we prove unconditionally: (i) the universal exponent lock $y\equiv z\equiv 2\pmod{4}$ for arbitrary $\omega(b),\omega(c)$ via Frobenius conjugation in $\Z[\zeta_8]$; (ii) Gaussian reduction to Lucas sequences $U_n(-2d_0,c)$, uniqueness at $y=2$ and $z=2$, and impossibility at $z=6$ via Fermat--Pell descent on $3v^2-u^2=2$; and (iii) radical non-degeneracy for all $\omega(b)\le 2$ ($b=p^\alpha q^\beta$) via $p^{2t}+1\ne p^{2\alpha}+Y^2$ and for cross-coprime composite hypotenuses $c=q_1^{\gamma_1}q_2^{\gamma_2}$ with arbitrary $\omega(b)$. Second, isolating Bilu--Hanrot--Voutier's primitive divisor theorem at $4k\ge 20$ as \texttt{BHVLucas4kSpec}, we prove a master radical criterion settling $99.920\%$ of triples up to $c\le 720{,}000$ and resolve both infinite families.
+Let $(a, b, c)$ be a primitive Pythagorean triple ($a^2+b^2=c^2$, $\gcd(a,b)=1$, $2\mid a$). In 1993, Terai conjectured that $x^2+b^y=c^z$ has the unique positive integer solution $(x,y,z)=(a,2,2)$. For $c\equiv 5\pmod{8}$, prior results settled prime $c$ with $b\equiv \pm 5\pmod{8}$, required a prime-power leg or hypotenuse, or restricted $b=(m+n)(m-n)=pq$ to two primes ($m-n\ge 3$). First, in dependency-free \texttt{Lean~4} (\texttt{v4.37.1}, $5{,}944$ lines, zero custom axioms), we prove unconditionally: (i) the universal exponent lock $y\equiv z\equiv 2\pmod{4}$ across all primitive triples with $c\equiv 5\pmod{8}$ via Frobenius conjugation in $\Z[\zeta_8]$; (ii) Gaussian reduction to Lucas sequences $U_n(-2d_0,c)$, uniqueness at $y=2$ and $z=2$, and impossibility at $z=6$ under radical non-degeneracy via Fermat--Pell descent on $3v^2-u^2=2$; and (iii) radical non-degeneracy for all $\omega(b)\le 2$ ($b=p^\alpha q^\beta$) via $p^{2t}+1\ne p^{2\alpha}+Y^2$, for prime-power $c=q^\gamma$, and for Gaussian-product legs $b=|(u_1^2-v_1^2)(u_2^2-v_2^2)-4u_1v_1u_2v_2|$ of cross-coprime composite hypotenuses $c=q_1^{\gamma_1}q_2^{\gamma_2}$ ($q_j^{\gamma_j}=u_j^2+v_j^2$) with no upper-bound hypothesis on $\omega(b)$. Second, isolating Bilu--Hanrot--Voutier's primitive divisor theorem at $4k\ge 20$ as \texttt{BHVLucas4kSpec}, we prove a master radical criterion settling $99.920\%$ of triples up to $c\le 720{,}000$, jointly recover and generalize prior results, and resolve these infinite families.
 
 \medskip\noindent
 \textbf{2020 Mathematics Subject Classification:} Primary 11D61; Secondary 11B39, 11R11, 68V20.\par\noindent
-\textbf{Keywords:} Terai's conjecture, exponential Diophantine equations, primitive Pythagorean triples, Gaussian integers, Lucas sequences and primitive divisors, Lean~4 formalization.\par\noindent
-\textbf{Formalization Archive:} \expandafter\url\expandafter{\RepoURL}; Zenodo \texttt{DOI:10.5281/zenodo.25627048}.
+\textbf{Keywords:} Terai's conjecture, exponential Diophantine equations, primitive Pythagorean triples, Gaussian integers, Lucas sequences, Lean~4 formalization.\par\noindent
+\textbf{Formalization Archive:} \expandafter\url\expandafter{\RepoURL}; Zenodo \texttt{DOI:10.5281/zenodo.25627048}; Hexagon preprint \texttt{hexagon:2612.07743}.
 \end{abstract}
 
 \section{Introduction and Statement of Main Results}\label{sec:intro}
@@ -83,13 +83,13 @@ Because $c = m^2 + n^2 \equiv 1 \pmod{4}$ with $m + n \equiv 1 \pmod{2}$, every 
   \item Following early congruence criteria of Le \cite{Le1995}, in 1998 Yuan and Wang \cite{YuanWang1998} proved Terai's conjecture when $b \equiv \pm 5 \pmod{8}$ and $c$ is prime, and Cao and Dong \cite{CaoDong1998} proved it for $c \equiv 5 \pmod{8}$ whenever \emph{either} $b$ or $c$ is a prime power ($\min(\omega(b), \omega(c)) = 1$).
   \item In 2021, Keskin and \c{S}iar \cite[Theorem~1]{KeskinSiar2021} removed the prime-power restriction on $c \equiv 5 \pmod{8}$ in the specific subcase where $m + n = p$ and $m - n = q$ are two odd prime numbers. However, that hypothesis forces $b = pq$ to be squarefree with $\omega(b) = 2$ and $m - n \ge 3$, leaving open:
   \begin{itemize}[itemsep=1pt,topsep=2pt]
-    \item adjacent-leg composite triples with $m - n = 1$ and $\omega(b) = 2$, $\omega(c) \ge 2$, beginning with $(a, b, c) = (220, 21, 221)$ ($m = 11, n = 10$, $b = 3 \cdot 7$, $c = 13 \cdot 17$);
-    \item non-squarefree two-prime-power legs $b = p^\alpha q^\beta$ ($\alpha + \beta \ge 3$) with composite $c \equiv 5 \pmod{8}$, such as $(a, b, c) = (7788, 875, 7837)$ ($m = 66, n = 59$, $b = 5^3 \cdot 7$, $c = 17 \cdot 461$); and
-    \item all families where $c \equiv 5 \pmod{8}$ is composite ($\omega(c) \ge 2$) and $\omega(b) \ge 3$ is \emph{unrestricted}.
+    \item adjacent-leg triples with $m - n = 1$ in which neither $b$ nor $c$ is a prime power ($\omega(b) \ge 2$ and $\omega(c) \ge 2$), beginning at $\omega(b) = \omega(c) = 2$ with $(a, b, c) = (220, 21, 221)$ ($m = 11, n = 10$, $b = 3 \cdot 7$, $c = 13 \cdot 17$; whereas prime-power-leg adjacent cases such as $(364, 27, 365)$ with $b = 3^3$ fell under \cite{CaoDong1998});
+    \item non-squarefree two-prime-power legs $b = p^\alpha q^\beta$ ($\alpha, \beta \ge 1$, $\alpha + \beta \ge 3$) with composite $c \equiv 5 \pmod{8}$, such as $(a, b, c) = (7788, 875, 7837)$ ($m = 66, n = 59$, $b = 5^3 \cdot 7$, $c = 17 \cdot 461$); and
+    \item composite-hypotenuse families ($\omega(c) \ge 2$) imposing \emph{no upper-bound hypothesis on $\omega(b)$}.
   \end{itemize}
 \end{enumerate}
 
-The purpose of this paper is to identify the exact algebraic invariant governing primitive-divisor elimination for \eqref{eq:terai} at $c \equiv 5 \pmod{8}$, to prove unconditionally that this invariant holds across all two-prime-power legs $\omega(b) \le 2$ as well as a broad family of composite hypotenuses with arbitrary (unrestricted) $\omega(b)$, and to supply a complete, zero-external-dependency formalization in \texttt{Lean~4} \cite{Lean4} relying on \textbf{zero unrefereed preprints}.
+The purpose of this paper is to identify the exact algebraic invariant governing primitive-divisor elimination for \eqref{eq:terai} at $c \equiv 5 \pmod{8}$, to prove unconditionally that this invariant holds across all two-prime-power legs $\omega(b) \le 2$, all prime-power hypotenuses $c = q^\gamma$, and Gaussian-product legs of cross-coprime two-prime-power composite hypotenuses $c = q_1^{\gamma_1} q_2^{\gamma_2}$ with no upper-bound hypothesis on $\omega(b)$, and to supply a complete, zero-external-dependency formalization in \texttt{Lean~4} \cite{Lean4} relying on \textbf{zero unrefereed preprints}.
 
 \begin{definition}[Radical non-degeneracy]\label{def:radical}
 For a positive integer $N \ge 1$, write $\rad(N) := \{p \text{ prime} : p \mid N\}$ for its prime support. Given positive integers $b, c \ge 1$, we say that $(b, c)$ is \emph{radical-non-degenerate} (written \texttt{RadicalNonDegenerate\,$b$\,$c$}) if for every primitive sum-of-two-squares representation
@@ -103,7 +103,7 @@ For any integers $P, Q \in \Z$, let $(U_n(P, Q))_{n \ge 0}$ denote the first-kin
 \begin{equation}\label{eq:lucas-def}
   U_0(P, Q) = 0, \qquad U_1(P, Q) = 1, \qquad U_{n+2}(P, Q) = P\,U_{n+1}(P, Q) - Q\,U_n(P, Q).
 \end{equation}
-A prime $q$ is a \emph{primitive prime divisor} of $U_n(P, Q)$ if $q \mid U_n(P, Q)$ and $q \nmid U_m(P, Q)$ for all $1 \le m < n$ (in standard Lehmer--Bilu--Hanrot--Voutier terminology \cite{BHV2001}, one also asks $q \nmid (P^2 - 4Q)$, which for $P = -2d_0$, $Q = c_0^2 + d_0^2$, $\gcd(c_0, d_0) = 1$, and $n \ge 5$ is already implied when $q$ is odd and $q \nmid U_2(P, Q) = -2d_0$ or $q \nmid U_4(P, Q) = 4d_0(c_0^2 - d_0^2)$; see Remark~\ref{rem:bhv-spec}). By the celebrated theorem of Bilu, Hanrot, and Voutier \cite[Theorems~1.1, 1.3, and Table~1]{BHV2001}, \emph{every} Lucas pair $(\alpha, \beta)$ with $\alpha + \beta = P \in \Z \setminus \{0\}$, $\alpha\beta = Q \in \Z \setminus \{0\}$, $\gcd(P, Q) = 1$, and $\alpha/\beta$ not a root of unity admits a primitive prime divisor in $U_n(P, Q)$ for every $n > 30$, and indeed for \emph{every} index of the form $n = 4k \ge 20$ ($k \ge 5$ odd): in \cite[Table~1]{BHV2001}, the largest defective Lucas index divisible by $4$ is $n = 12$ ($k = 3$). Because we eliminate $k = 1$ ($z = 2$) and $k = 3$ ($z = 6$) unconditionally by elementary and Fermat--Pell descent methods (Proposition~\ref{prop:small-z}), we need \cite{BHV2001} \emph{only} at $n = 4k \ge 20$ ($k \ge 5$ odd). To separate pure-kernel algebraic deductions from external analytic number theory, we encapsulate this exact peer-reviewed input in our pure-kernel \texttt{Lean~4} development as the proposition-valued hypothesis \texttt{BHVLucas4kSpec}:
+A prime $q$ is a \emph{primitive prime divisor} of $U_n(P, Q)$ if $q \mid U_n(P, Q)$ and $q \nmid U_m(P, Q)$ for all $1 \le m < n$ (in standard Lehmer--Bilu--Hanrot--Voutier terminology \cite{BHV2001}, one also asks $q \nmid (P^2 - 4Q)$, which for $P = -2d_0$, $Q = c_0^2 + d_0^2$, $\gcd(c_0, d_0) = 1$, and $n \ge 5$ is already implied when $q$ is odd and $q \nmid U_2(P, Q) = -2d_0$ or $q \nmid U_4(P, Q) = 4d_0(c_0^2 - d_0^2)$; see Remark~\ref{rem:bhv-spec}). By the celebrated theorem of Bilu, Hanrot, and Voutier \cite[Theorems~1.1, 1.3, and Table~1]{BHV2001}, \emph{every} Lucas pair $(\alpha, \beta)$ with $\alpha + \beta = P \in \Z \setminus \{0\}$, $\alpha\beta = Q \in \Z \setminus \{0\}$, $\gcd(P, Q) = 1$, and $\alpha/\beta$ not a root of unity admits a primitive prime divisor in $U_n(P, Q)$ for every $n > 30$, and indeed for \emph{every} index of the form $n = 4k \ge 20$ ($k \ge 5$ odd): in \cite[Table~1]{BHV2001}, the largest defective Lucas index divisible by $4$ is $n = 12$ ($k = 3$). Because we eliminate $k = 1$ ($z = 2$) for all $c \equiv 5 \pmod{8}$ and $k = 3$ ($z = 6$) under Definition~\ref{def:radical} unconditionally by elementary and Fermat--Pell descent methods (Proposition~\ref{prop:small-z}), we need \cite{BHV2001} \emph{only} at $n = 4k \ge 20$ ($k \ge 5$ odd). To separate pure-kernel algebraic deductions from external analytic number theory, we encapsulate this exact peer-reviewed input in our pure-kernel \texttt{Lean~4} development as the proposition-valued hypothesis \texttt{BHVLucas4kSpec}:
 \begin{quote}\small
 \textbf{Hypothesis \texttt{BHVLucas4kSpec} \textup{(proved in \cite[Theorems~1.1 and~1.3]{BHV2001})}:} \emph{For all integers $1 \le d_0 < c_0$ with $\gcd(c_0, d_0) = 1$, $c_0 + d_0$ odd, and $c_0^2 + d_0^2 \ge 5$, and every odd integer $k \ge 5$, the Lucas term $U_{4k}(-2d_0, c_0^2 + d_0^2)$ possesses at least one prime divisor $q$ such that $q \nmid U_m(-2d_0, c_0^2 + d_0^2)$ for all $1 \le m < 4k$.}
 \end{quote}
@@ -112,7 +112,7 @@ Our four global uniqueness theorems (unconditional mathematically by \cite{BHV20
 
 \begin{theorem}[Master Radical-Obstruction Criterion]\label{thm:master}
 \textup{(Formalized as \texttt{chal\_thm1\_\allowbreak master\_\allowbreak radical\_\allowbreak terai} under \texttt{BHVLucas4kSpec}.)}
-Let $(a, b, c)$ be any primitive Pythagorean triple \eqref{eq:ppt} with $c \equiv 5 \pmod{8}$ \textup{(}with $\omega(b)$ and $\omega(c)$ completely unrestricted\textup{)}. If $(b, c)$ is radical-non-degenerate in the sense of Definition~\ref{def:radical}, then equation~\eqref{eq:terai} admits the unique positive integer solution $(x, y, z) = (a, 2, 2)$.
+Let $(a, b, c)$ be any primitive Pythagorean triple \eqref{eq:ppt} with $c \equiv 5 \pmod{8}$ \textup{(}with no restriction on $\omega(b)$ or $\omega(c)$\textup{)}. If $(b, c)$ is radical-non-degenerate in the sense of Definition~\ref{def:radical}, then equation~\eqref{eq:terai} admits the unique positive integer solution $(x, y, z) = (a, 2, 2)$.
 \end{theorem}
 
 \begin{theorem}[Complete resolution for all $\omega(b) \le 2$ with $c \equiv 5 \pmod{8}$]\label{thm:omega2}
@@ -124,7 +124,7 @@ Let $(a, b, c)$ be any primitive Pythagorean triple \eqref{eq:ppt} with $c \equi
 Then $(b, c)$ is unconditionally radical-non-degenerate \textup{(Proposition~\ref{prop:rad-omega2})}, and equation~\eqref{eq:terai} admits the unique positive integer solution $(x, y, z) = (a, 2, 2)$.
 \end{theorem}
 
-\begin{theorem}[Composite two-prime-power hypotenuses with arbitrary $\omega(b)$]\label{thm:composite-c}
+\begin{theorem}[Composite two-prime-power hypotenuses with no upper bound on $\omega(b)$]\label{thm:composite-c}
 \textup{(Formalized as \texttt{chal\_thm3\_\allowbreak composite\_c\_\allowbreak unbounded\_\allowbreak omega\_b\_\allowbreak terai} under \texttt{BHVLucas4kSpec}.)}
 Let $q_1 \ne q_2$ be odd primes and $\gamma_1, \gamma_2 \ge 1$ be integers admitting primitive representations
 \[
@@ -135,17 +135,19 @@ and write $A_j := u_j^2 - v_j^2$, $B_j := 2u_j v_j$ ($j \in \{1, 2\}$). Suppose 
 \begin{equation}\label{eq:cross-coprime}
   \gcd(A_1,\, u_2 v_2) = 1 \qquad \text{and} \qquad \gcd(A_2,\, u_1 v_1) = 1
 \end{equation}
-hold, and let $(a, b, c)$ be a primitive Pythagorean triple \eqref{eq:ppt} with
+hold, and let $(a, b, c)$ be a primitive Pythagorean triple \eqref{eq:ppt} with Gaussian-product odd leg and hypotenuse
 \[
   b = |A_1 A_2 - B_1 B_2|, \qquad c = q_1^{\gamma_1} q_2^{\gamma_2} \equiv 5 \pmod{8}
 \]
-\textup{(}with $\omega(b)$ completely unrestricted\textup{)}. Then $(b, c)$ is unconditionally radical-non-degenerate \textup{(Proposition~\ref{prop:rad-comp-c})}, and equation~\eqref{eq:terai} admits the unique positive integer solution $(x, y, z) = (a, 2, 2)$.
+\textup{(}imposing no upper-bound hypothesis on $\omega(b)$\textup{)}. Then $(b, c)$ is unconditionally radical-non-degenerate \textup{(Proposition~\ref{prop:rad-comp-c})}, and equation~\eqref{eq:terai} admits the unique positive integer solution $(x, y, z) = (a, 2, 2)$.
 \end{theorem}
 
 \begin{corollary}[Prime-power hypotenuses $c = q^\gamma \equiv 5 \pmod{8}$]\label{cor:prime-pow-c}
 \textup{(Formalized as \texttt{chal\_cor4\_\allowbreak prime\_power\_c\_\allowbreak terai} under \texttt{BHVLucas4kSpec}.)}
-Let $(a, b, c)$ be any primitive Pythagorean triple \eqref{eq:ppt} with $c = q^\gamma \equiv 5 \pmod{8}$ \textup{(}$q$ prime, $\gamma \ge 1$, $\omega(b)$ arbitrary\textup{)}. Then $(b, c)$ is unconditionally radical-non-degenerate \textup{(Proposition~\ref{prop:rad-prime-c})}, and equation~\eqref{eq:terai} admits the unique positive integer solution $(x, y, z) = (a, 2, 2)$.
+Let $(a, b, c)$ be any primitive Pythagorean triple \eqref{eq:ppt} with $c = q^\gamma \equiv 5 \pmod{8}$ \textup{(}$q$ prime, $\gamma \ge 1$, no restriction on $\omega(b)$\textup{)}. Then $(b, c)$ is unconditionally radical-non-degenerate \textup{(Proposition~\ref{prop:rad-prime-c})}, and equation~\eqref{eq:terai} admits the unique positive integer solution $(x, y, z) = (a, 2, 2)$.
 \end{corollary}
+
+Note that Theorem~\ref{thm:omega2} strictly generalizes Keskin and \c{S}iar \cite[Theorem~1]{KeskinSiar2021} as well as the prime-power-leg branch ($\omega(b) = 1$) of Cao and Dong \cite{CaoDong1998}, while Corollary~\ref{cor:prime-pow-c} recovers their prime-power-hypotenuse branch ($\omega(c) = 1$, generalizing \cite{YuanWang1998} when $b \equiv \pm 5 \pmod{8}$); thus Theorem~\ref{thm:omega2} and Corollary~\ref{cor:prime-pow-c} \emph{jointly} recover and strictly generalize all previously solved prime-power and two-prime cases at $c \equiv 5 \pmod{8}$.
 
 \begin{table}[t]
 \centering
@@ -179,7 +181,7 @@ In classical treatments, locking the exponents $(y, z)$ in \eqref{eq:terai} invo
 
 \begin{theorem}[Universal exponent and parity lock for $c \equiv 5 \pmod{8}$; unconditional]\label{thm:parity-lock}
 \textup{(Formalized as \texttt{terai\_parity\_lock\_5mod8} and \texttt{chal\_thm\_parity\_lock\_5mod8}.)}
-Let $(a, b, c)$ be \emph{any} primitive Pythagorean triple \eqref{eq:ppt} with $c \equiv 5 \pmod{8}$ \textup{(}$\omega(b)$ and $\omega(c)$ arbitrary\textup{)}, and let $x, y, z \ge 1$ satisfy $x^2 + b^y = c^z$. Then:
+Let $(a, b, c)$ be \emph{any} primitive Pythagorean triple \eqref{eq:ppt} with $c \equiv 5 \pmod{8}$ \textup{(}no restriction on $\omega(b)$ or $\omega(c)$\textup{)}, and let $x, y, z \ge 1$ satisfy $x^2 + b^y = c^z$. Then:
 \begin{enumerate}[label=\textup{(\arabic*)},itemsep=1pt]
   \item $\gcd(x, b) = \gcd(x, c) = 1$ and $2 \mid x$;
   \item $y \equiv 2 \pmod{4}$ and $z \equiv 2 \pmod{4}$, i.e., $y = 2r$ and $z = 2k$ for odd integers $r, k \ge 1$.
@@ -301,7 +303,7 @@ Next, we recall the elementary leg dominance inequality for every primitive Pyth
 \begin{equation}\label{eq:leg-dom}
   b^2 \ge (d + 2n)^2 = d^2 + 4dn + 4n^2 > d^2 + 2dn + 2n^2 = (d + n)^2 + n^2 = m^2 + n^2 = c.
 \end{equation}
-This inequality $c < b^2$, combined with a Fermat--Pell infinite descent at $z = 6$, settles all small exponents $y = 2$, $z = 2$, and $z = 6$ without invoking \cite{BHV2001}.
+This inequality $c < b^2$, combined with a Fermat--Pell infinite descent at $z = 6$ under radical non-degeneracy, settles all small exponents $y = 2$, $z = 2$, and $z = 6$ without invoking \cite{BHV2001}.
 
 \begin{proposition}[Unconditional resolution of $y = 2$, $z = 2$, $z = 6$, and the $b \mid k$ lock]\label{prop:small-z}
 \textup{(Formalized in \texttt{DiagonalAndLucas.lean} and \texttt{Solution.lean}.)}
@@ -396,16 +398,16 @@ We next classify primitive representations of prime-power and two-prime-power hy
 
 \begin{proposition}[Radical non-degeneracy for $\omega(c) = 1$; unconditional]\label{prop:rad-prime-c}
 \textup{(Formalized as \texttt{radical\_\allowbreak nondegenerate\_\allowbreak prime\_power\_\allowbreak hypotenuse}.)}
-Let $(a, b, c)$ be any primitive Pythagorean triple \eqref{eq:ppt} with $c = q^\gamma$ \textup{(}$q$ prime, $\gamma \ge 1$, $\omega(b)$ arbitrary\textup{)}. Every primitive representation $c = c_0^2 + d_0^2$ \textup{(}$1 \le d_0 < c_0$, $\gcd(c_0, d_0) = 1$\textup{)} satisfies $c_0^2 - d_0^2 = b$; in particular, \texttt{RadicalNonDegenerate\,$b$\,$c$} holds.
+Let $(a, b, c)$ be any primitive Pythagorean triple \eqref{eq:ppt} with $c = q^\gamma$ \textup{(}$q$ prime, $\gamma \ge 1$, no restriction on $\omega(b)$\textup{)}. Every primitive representation $c = c_0^2 + d_0^2$ \textup{(}$1 \le d_0 < c_0$, $\gcd(c_0, d_0) = 1$\textup{)} satisfies $c_0^2 - d_0^2 = b$; in particular, \texttt{RadicalNonDegenerate\,$b$\,$c$} holds.
 \end{proposition}
 
 \begin{proof}
 Write $b = m^2 - n^2$, $c = m^2 + n^2 = q^\gamma$, and factor $q = \pi\bar{\pi}$ in $\G$ with $m + ni = \varepsilon_0 \pi^\gamma$ ($\varepsilon_0 \in \G^\times$). For any primitive $c_0^2 + d_0^2 = q^\gamma$, $z = c_0 + d_0 i$ satisfies $N(z) = q^\gamma$ and $\gcd(c_0, d_0) = 1$, so $z = \varepsilon \pi^\gamma$ or $z = \varepsilon \bar{\pi}^\gamma$ ($\varepsilon \in \G^\times$). Since $\varepsilon^2 \in \{\pm 1\}$, taking $|\RePart(\cdot^2)|$ yields $c_0^2 - d_0^2 = |\RePart(z^2)| = |\RePart(\pi^{2\gamma})| = |\RePart((m + ni)^2)| = m^2 - n^2 = b$.
 \end{proof}
 
-\begin{proposition}[Radical non-degeneracy for composite $c = q_1^{\gamma_1} q_2^{\gamma_2}$ with arbitrary $\omega(b)$; unconditional]\label{prop:rad-comp-c}
+\begin{proposition}[Radical non-degeneracy for Gaussian-product legs of composite $c = q_1^{\gamma_1} q_2^{\gamma_2}$; unconditional]\label{prop:rad-comp-c}
 \textup{(Formalized as \texttt{radical\_\allowbreak nondegenerate\_\allowbreak two\_prime\_\allowbreak power\_\allowbreak hypotenuse} and \texttt{chal\_prop\_\allowbreak radical\_\allowbreak composite\_c}.)}
-Under the hypotheses of Theorem~\ref{thm:composite-c} \textup{(}without requiring $c \equiv 5 \pmod{8}$\textup{)}, \texttt{RadicalNonDegenerate\,$b$\,$c$} holds for arbitrary $\omega(b)$.
+Under the hypotheses of Theorem~\ref{thm:composite-c} \textup{(}including $b = |A_1 A_2 - B_1 B_2|$, without requiring $c \equiv 5 \pmod{8}$ and with no upper-bound hypothesis on $\omega(b)$\textup{)}, \texttt{RadicalNonDegenerate\,$b$\,$c$} holds.
 \end{proposition}
 
 \begin{proof}
@@ -418,15 +420,15 @@ Now factor $q_j = \pi_j \bar{\pi}_j$ in $\G$ with $w_j := u_j + v_j i = \varepsi
 Direct expansion of $w_1^2 = A_1 + B_1 i$ and $w_2^2 = A_2 + B_2 i$ gives $|\RePart((w_1 w_2)^2)| = |A_1 A_2 - B_1 B_2| = b$ for the first pair of conjugate orbits, and $|\RePart((w_1 \bar{w}_2)^2)| = A_1 A_2 + B_1 B_2 = b'$ for the second pair. Hence $c_0^2 - d_0^2 = |\RePart(z^2)| \in \{b, b'\}$. If $c_0^2 - d_0^2 = b'$, then since $b' \ge 5$ has at least one prime divisor $r \mid b'$, any inclusion $\rad(c_0^2 - d_0^2) \subseteq \rad(b)$ would force $r \mid \gcd(b, b') = 1$, impossible. Therefore $c_0^2 - d_0^2 = b$, and $\rad(c_0^2 - d_0^2) = \rad(b)$.
 \end{proof}
 
-\begin{remark}[Explicit infinite composite-hypotenuse subfamily]\label{rem:explicit-subfamily}
-To verify explicitly that Theorem~\ref{thm:composite-c} covers infinitely many composite hypotenuses without invoking unproved prime-distribution hypotheses, take $q_1^{\gamma_1} = 5 = 2^2 + 1^2$ ($u_1 = 2, v_1 = 1$, $A_1 = 3$, $u_1 v_1 = 2$) and $q_2^{\gamma_2} = 17^{2s+1}$ for any integer $s \ge 0$, writing $(4 + i)^{2s+1} = x_s + y_s i$ and $(u_2, v_2) = (\max(|x_s|, |y_s|), \min(|x_s|, |y_s|))$. Since $4 + i$ is a split Gaussian prime of norm $17$, $\gcd(u_2, v_2) = 1$ and $u_2^2 + v_2^2 = 17^{2s+1}$ is odd, so $A_2 = u_2^2 - v_2^2$ is odd ($\gcd(A_2, u_1 v_1) = \gcd(A_2, 2) = 1$). Modulo~$3$, $(4 + i)^2 \equiv (1 + i)^2 = 2i \equiv -i \pmod{3}$, whence $(4 + i)^{2s+1} \equiv (-i)^s(1 + i) \pmod{3}$ has both real and imaginary parts in $\{\pm 1\} \pmod{3}$; thus $3 \nmid u_2 v_2$ ($\gcd(A_1, u_2 v_2) = 1$). Hence $c_s = 5 \cdot 17^{2s+1} \equiv 5 \pmod{8}$ satisfies all hypotheses of Theorem~\ref{thm:composite-c} for every $s \ge 0$ (yielding, e.g., $\omega(b_s) = 6$ at $2s + 1 = 11$ and $\omega(b_s) = 7$ at $2s + 1 = 15$, complementing the distinct-prime examples $\omega(b) = 3, 4, 5$ in Table~\ref{tab:examples}).
+\begin{remark}[Role of the Gaussian-product leg condition and an explicit infinite subfamily]\label{rem:explicit-subfamily}
+In Proposition~\ref{prop:rad-comp-c} and Theorem~\ref{thm:composite-c}, the Gaussian-product condition $b = |A_1 A_2 - B_1 B_2|$ selects the $w_1 w_2$ orbit among the two primitive Pythagorean triples sharing hypotenuse $c = q_1^{\gamma_1} q_2^{\gamma_2}$: for example, $c = 85 = 5 \cdot 17$ with $5 = 2^2 + 1^2$ and $17 = 4^2 + 1^2$ satisfies \eqref{eq:cross-coprime} ($A_1 = 3, B_1 = 4, A_2 = 15, B_2 = 8$), giving $b = |45 - 32| = 13$ in $(84, 13, 85)$ (covered by Theorem~\ref{thm:composite-c}), whereas the conjugate-orbit triple $(36, 77, 85)$ has $b' = A_1 A_2 + B_1 B_2 = 77 = 7 \cdot 11$ (settled instead by Theorem~\ref{thm:omega2}). Moreover, to see unconditionally that Theorem~\ref{thm:composite-c} encompasses infinitely many composite hypotenuses, take $q_1^{\gamma_1} = 5 = 2^2 + 1^2$ ($u_1 = 2, v_1 = 1$, $A_1 = 3$, $u_1 v_1 = 2$) and $q_2^{\gamma_2} = 17^{2s+1}$ for any integer $s \ge 0$, writing $(4 + i)^{2s+1} = x_s + y_s i$ and $(u_2, v_2) = (\max(|x_s|, |y_s|), \min(|x_s|, |y_s|))$. Since $4 + i$ is a split Gaussian prime of norm $17$, $\gcd(u_2, v_2) = 1$ and $u_2^2 + v_2^2 = 17^{2s+1}$ is odd, so $A_2 = u_2^2 - v_2^2$ is odd ($\gcd(A_2, u_1 v_1) = \gcd(A_2, 2) = 1$). Modulo~$3$, $(4 + i)^2 \equiv (1 + i)^2 = 2i \equiv -i \pmod{3}$, whence $(4 + i)^{2s+1} \equiv (-i)^s(1 + i) \pmod{3}$ has both real and imaginary parts in $\{\pm 1\} \pmod{3}$; thus $3 \nmid u_2 v_2$ ($\gcd(A_1, u_2 v_2) = 1$). Hence $c_s = 5 \cdot 17^{2s+1} \equiv 5 \pmod{8}$ with $b_s = |3A_2 - 8u_2 v_2|$ satisfies all hypotheses of Theorem~\ref{thm:composite-c} for every $s \ge 0$ (reaching $\omega(b_s) = 6$ at $2s + 1 = 11$ and $\omega(b_s) = 7$ at $2s + 1 = 15$, complementing $\omega(b) = 3, 4, 5$ in Table~\ref{tab:examples}).
 \end{remark}
 
 \begin{proof}[Proofs of Theorems~\ref{thm:master}--\ref{thm:composite-c} and Corollary~\ref{cor:prime-pow-c}]
 Let $(a, b, c)$ be a primitive Pythagorean triple with $c \equiv 5 \pmod{8}$ satisfying \texttt{RadicalNonDegenerate\,$b$\,$c$}, and suppose $x^2 + b^y = c^z$ ($x, y, z \ge 1$). By Theorem~\ref{thm:parity-lock}, $\gcd(x, b) = 1$, $2 \mid x$, $y = 2r$, and $z = 2k$ with $r, k \ge 1$ odd:
 \begin{itemize}[itemsep=2pt]
   \item If $k = 1$ ($z = 2$), Proposition~\ref{prop:small-z}(2) gives $x = a$ and $y = 2$.
-  \item If $k = 3$ ($z = 6$), Proposition~\ref{prop:small-z}(3) proves unconditionally that no solution exists.
+  \item If $k = 3$ ($z = 6$), Proposition~\ref{prop:small-z}(3) proves unconditionally under \texttt{Radical\allowbreak NonDegenerate\,$b$\,$c$} that no solution exists.
   \item Suppose $k \ge 5$ ($4k \ge 20$). Applying Theorem~\ref{thm:lucas-red} produces coprime $1 \le d_0 < c_0$ of opposite parity with $c_0^2 + d_0^2 = c \ge 5$, $\rad(c_0^2 - d_0^2) \subseteq \rad(b)$, $2(c_0^2 - d_0^2) \mid U_4(P, Q)$, and $U_{4k}(P, Q) = \varepsilon \cdot 2b^r \cdot U_{2k}(P, Q)$ ($\varepsilon \in \{\pm 1\}$, $P = -2d_0$, $Q = c$). By \texttt{RadicalNonDegenerate\,$b$\,$c$}, $\rad(b) = \rad(c_0^2 - d_0^2)$. Invoking \texttt{BHVLucas4kSpec} (\cite[Theorems~1.1 and~1.3]{BHV2001}) yields a prime $q \mid U_{4k}(P, Q)$ such that $q \nmid U_m(P, Q)$ for all $1 \le m < 4k$; in particular, $q \nmid U_{2k}(P, Q)$ and $q \nmid U_4(P, Q)$. From $q \mid \varepsilon \cdot 2b^r \cdot U_{2k}(P, Q)$ and $q \nmid U_{2k}(P, Q)$, Euclid's lemma gives $q \mid 2b^r$. Either $q = 2$, or $q \mid b^r \implies q \mid b \implies q \mid (c_0^2 - d_0^2)$; in both cases $q \mid 2(c_0^2 - d_0^2) \mid U_4(P, Q)$, contradicting $q \nmid U_4(P, Q)$!
 \end{itemize}
 Conversely, $(x, y, z) = (a, 2, 2)$ satisfies $a^2 + b^2 = c^2$, proving Theorem~\ref{thm:master}. Combining Theorem~\ref{thm:master} with Propositions~\ref{prop:rad-omega2}, \ref{prop:rad-comp-c}, and~\ref{prop:rad-prime-c} immediately yields Theorems~\ref{thm:omega2}--\ref{thm:composite-c} and Corollary~\ref{cor:prime-pow-c}.
@@ -450,10 +452,10 @@ Module & Lines & Principal Declarations & Hypothesis Footprint \\
 \midrule
 \texttt{TeraiConjecture/\allowbreak Basic.lean} & 1,323 & \texttt{GInt}, centered Euclidean division, B\'ezout GCD, UFD power extraction, \texttt{mordell\_sum\_\allowbreak sq\_eq\_\allowbreak odd\_pow}, \texttt{ppt\_c\_lt\_b\_sq} & Unconditional (pure kernel) \\
 \texttt{TeraiConjecture/\allowbreak Quadratic\allowbreak Supplement.lean} & 1,149 & Ring $\Z[\zeta_8]$ (\texttt{Z8}), \texttt{tau8\_frob\_\allowbreak 3\_or\_5\_mod8}, \texttt{two\_not\_sq\_\allowbreak mod\_prime\_\allowbreak 3\_or\_5\_mod8}, \texttt{terai\_parity\_\allowbreak lock\_5mod8} & Unconditional (pure kernel) \\
-\texttt{TeraiConjecture/\allowbreak DiagonalAnd\allowbreak Lucas.lean} & 1,212 & \texttt{lucasU}, \texttt{binet\_lucasU\_gint}, \texttt{terai\_diagonal\_\allowbreak lucas\_reduction}, $y=2, z=2, z=6$ (\texttt{pell\_3v2\_sub\_\allowbreak u2\_eq\_2\_\allowbreak prod\_mod8}), $b \mid k$ lock & Unconditional (pure kernel) \\
+\texttt{TeraiConjecture/\allowbreak DiagonalAnd\allowbreak Lucas.lean} & 1,212 & \texttt{lucasU}, \texttt{binet\_lucasU\_gint}, \texttt{terai\_diagonal\_\allowbreak lucas\_reduction}, $y=2, z=2$, $z=6$ (\texttt{pell\_3v2\_sub\_\allowbreak u2\_eq\_2\_\allowbreak prod\_mod8}), $b \mid k$ lock & Unconditional (pure kernel) \\
 \texttt{TeraiConjecture/\allowbreak Radical\allowbreak Families.lean} & 1,532 & \texttt{odd\_prime\_\allowbreak pow\_sq\_squeeze}, \texttt{radical\_\allowbreak nondegenerate\_\allowbreak omega\_b\_le\_two}, split primes in $\Z[i]$, $\omega(c)=1, 2$ families & Unconditional (pure kernel) \\
 \texttt{TeraiConjecture/\allowbreak MainTheorems.lean} & 178 & \texttt{BHVLucas4kSpec}, \texttt{terai\_master\_\allowbreak radical\_criterion}, Theorems~\ref{thm:omega2}--\ref{thm:composite-c}, Corollary~\ref{cor:prime-pow-c} & Pure kernel (takes \texttt{BHVLucas4kSpec}) \\
-\texttt{Challenge.lean}, \texttt{Solution.lean} & 489 & Zero-import contract ($205$ lines, $11$ theorems, zero \texttt{/}, \texttt{\%}, or \texttt{Nat} \texttt{-}) \& pure-kernel proofs ($284$ lines) & 7 unconditional + 4 taking \texttt{BHVLucas4kSpec} \\
+\texttt{Challenge.lean}, \texttt{Solution.lean} & 489 & Zero-import contract ($205$ lines, zero \texttt{/}, \texttt{\%}, or \texttt{Nat} \texttt{-}) \& pure-kernel proofs ($284$ lines) & 7 unconditional + 4 taking \texttt{BHVLucas4kSpec} \\
 \texttt{TeraiConjecture.lean}, \texttt{Main.lean}, \texttt{AuditAxioms.lean} & 61 & Barrel import ($7$ lines), executable runner ($22$ lines), and \texttt{\#print axioms} script ($32$ lines) & Verification entry points \\
 \bottomrule
 \end{tabular}
@@ -462,7 +464,7 @@ Module & Lines & Principal Declarations & Hypothesis Footprint \\
 Three formalization features merit brief mention:
 \begin{enumerate}[label=\textup{(\arabic*)},itemsep=2pt]
   \item \emph{Zero-Jacobi eighth-cyclotomic second supplement:} Formalizing the full multiplicative reciprocity law of the Jacobi symbol in core \texttt{Init} would require substantial infrastructure, whereas constructing $\Z[\zeta_8] = \Z^4$ with $\tau = \zeta_8 - \zeta_8^3$ ($\tau^2 = 2$) and proving $(\zeta_8 - \zeta_8^3)^p \equiv -\tau \pmod{p}$ via $k\binom{p}{k} = p\binom{p-1}{k-1}$ yields Gauss's second supplement at odd primes $p \equiv 3, 5 \pmod{8}$ directly inside \texttt{QuadraticSupplement.lean}.
-  \item \emph{Purely equational contract surface:} \texttt{Challenge.lean} ($205$ lines, $10{,}163$ bytes) imports nothing beyond \texttt{Init} and states all $11$ target theorems without totalized division \texttt{/}, modulo \texttt{\%}, or truncated natural subtraction \texttt{-} (encoding $D = c_0^2 - d_0^2$ via $D + d_0^2 = c_0^2$ and $b = |A_1 A_2 - B_1 B_2|$ via $b + B_1 B_2 = A_1 A_2 \vee b + A_1 A_2 = B_1 B_2$). Running \texttt{lake env lean AuditAxioms.lean} confirms that all $11$ proofs in \texttt{Solution.lean} depend solely on Lean's three standard logical axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \emph{Purely equational contract surface:} \texttt{Challenge.lean} ($205$ lines, $< 11$~KiB) imports nothing beyond \texttt{Init} and states all $11$ target theorems without totalized division \texttt{/}, modulo \texttt{\%}, or truncated natural subtraction \texttt{-} (encoding $D = c_0^2 - d_0^2$ via $D + d_0^2 = c_0^2$ and $b = |A_1 A_2 - B_1 B_2|$ via $b + B_1 B_2 = A_1 A_2 \vee b + A_1 A_2 = B_1 B_2$). Running \texttt{lake env lean AuditAxioms.lean} confirms that all $11$ proofs in \texttt{Solution.lean} depend solely on Lean's three standard logical axioms \texttt{[propext, Classical.choice, Quot.sound]}.
   \item \emph{Independent exact-integer computational audit:} The standalone Python verification suite \texttt{verification/\allowbreak verify\_terai\_\allowbreak conjecture.py} independently audits: (i) all $57{,}302$ primitive Pythagorean triples with $c \equiv 5 \pmod{8}$ and $c \le 720{,}000$ ($57{,}256$ non-degenerate, $99.920\%$, including $42{,}640$ non-prime-power triples and $9{,}819/9{,}819$ triples with $\omega(b) \le 2$); (ii) direct uniqueness of $(a, 2, 2)$ for $1 \le y, z \le 12$ across $1{,}858$ triples; (iii) the Fermat--Pell parity invariant $uv \equiv \pm 1 \pmod{8}$ along the descent chain of $3v^2 - u^2 = 2$; and (iv) explicit primitive prime divisors of $U_{4k}(-2d_0, c)$ at $k \in \{5, 7\}$.
 \end{enumerate}
 
@@ -472,11 +474,11 @@ This research did not receive any specific grant from funding agencies in the pu
 \subsection*{Declaration of competing interest}
 Declarations of interest: none. The author declares that he has no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
-\subsection*{Data and code availability}
-All data, dependency-free \texttt{Lean~4} (\texttt{v4.37.1}) formalization modules ($5{,}944$ lines), and exact-integer Python verification scripts supporting the findings of this study are openly available at \expandafter\url\expandafter{\RepoURL} (Zenodo \texttt{DOI:10.5281/zenodo.25627048}).
+\subsection*{Data availability}
+All data, dependency-free \texttt{Lean~4} (\texttt{v4.37.1}) formalization source files ($5{,}944$ lines), and exact-integer Python verification scripts supporting the findings of this study are openly available at \expandafter\url\expandafter{\RepoURL} (Zenodo \texttt{DOI:10.5281/zenodo.25627048}; Hexagon preprint \texttt{hexagon:2612.07743}).
 
 \subsection*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-During the preparation of this work, the author used large language model (LLM) assistance under direct human direction and supervision in order to assist with drafting the dependency-free \texttt{Lean~4} formalization modules, the auxiliary Python exact-integer verification suite, and manuscript drafting and language polishing. After using this assistance, the author reviewed, verified, and edited all content as needed; through direct author verification performed independently of LLM-assisted drafting, all parts of this contribution---including all mathematical definitions, deductive arguments, explicit hypothesis specification (\texttt{BHVLucas4kSpec}), formal theorem statements, verification scripts, and manuscript text---have been checked and understood line-by-line by the human author, who takes full and sole responsibility for the content of the published article.
+During the preparation of this work, the author used large language model (LLM) assistance under direct human direction in order to assist with coding the dependency-free \texttt{Lean~4} formalization scripts, the auxiliary Python verification script, and language polishing of the manuscript. All mathematical formulations, proof designs, and scientific conclusions were determined and verified by the author. After using this assistance, the author independently reviewed, verified, and edited all content line-by-line; all parts of this contribution---including every mathematical definition, deductive step, explicit hypothesis specification (\texttt{BHVLucas4kSpec}), formal \texttt{Lean~4} theorem statement and proof, verification script, and manuscript paragraph---are completely understood by the human author, who takes full and sole responsibility for the content of the published article.
 
 {\let\oldthebibliography\thebibliography\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
 \begin{thebibliography}{99}
@@ -485,17 +487,17 @@ During the preparation of this work, the author used large language model (LLM) 
 \bibitem{BHV2001}
 Yu.~Bilu, G.~Hanrot, and P.~M.~Voutier (with an appendix by M.~Mignotte),
 \emph{Existence of primitive divisors of Lucas and Lehmer numbers},
-J. Reine Angew. Math. \textbf{539} (2001), 75--122.
+J. Reine Angew. Math. \textbf{539} (2001), 75--122, \url{https://doi.org/10.1515/crll.2001.080}.
 
 \bibitem{CaoDong1998}
 Z.~Cao and X.~Dong,
 \emph{On Terai's conjecture},
-Proc. Japan Acad. Ser. A Math. Sci. \textbf{74} (1998), no.~8, 127--129.
+Proc. Japan Acad. Ser. A Math. Sci. \textbf{74} (1998), no.~8, 127--129, \url{https://doi.org/10.3792/pjaa.74.127}.
 
 \bibitem{Lean4}
 L.~de Moura and S.~Ullrich,
 \emph{The Lean~4 theorem prover and programming language},
-in \emph{Automated Deduction -- CADE~28}, Lecture Notes in Computer Science \textbf{12699}, Springer, Cham, 2021, 625--635.
+in \emph{Automated Deduction -- CADE~28}, Lecture Notes in Computer Science \textbf{12699}, Springer, Cham, 2021, 625--635, \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
 
 \bibitem{Jesmanowicz}
 L.~Je\'smanowicz,
@@ -505,12 +507,12 @@ Wiadom. Mat.~(2) \textbf{1} (1955/1956), no.~2, 196--202.
 \bibitem{KeskinSiar2021}
 R.~Keskin and Z.~\c{S}iar,
 \emph{A note on Terai's conjecture concerning the exponential Diophantine equation $x^2 + b^y = c^z$},
-preprint, \texttt{arXiv:2105.14814} [math.NT] (2021).
+preprint, \texttt{arXiv:2105.14814} [math.NT] (2021), \url{https://doi.org/10.48550/arXiv.2105.14814}.
 
 \bibitem{Le1995}
 M.~Le,
 \emph{A note on the diophantine equation $x^2 + b^y = c^z$},
-Acta Arith. \textbf{71} (1995), no.~3, 253--257.
+Acta Arith. \textbf{71} (1995), no.~3, 253--257, \url{https://doi.org/10.4064/aa-71-3-253-257}.
 
 \bibitem{LeSoydan2020}
 M.~Le and G.~Soydan,
@@ -525,17 +527,17 @@ Pure and Applied Mathematics \textbf{30}, Academic Press, London--New York, 1969
 \bibitem{Terai1993}
 N.~Terai,
 \emph{The Diophantine equation $x^2 + q^m = p^n$},
-Acta Arith. \textbf{63} (1993), no.~4, 351--358.
+Acta Arith. \textbf{63} (1993), no.~4, 351--358, \url{https://doi.org/10.4064/aa-63-4-351-358}.
 
 \bibitem{Terai2014}
 N.~Terai,
 \emph{A note on the Diophantine equation $x^2 + q^m = c^n$},
-Bull. Aust. Math. Soc. \textbf{90} (2014), no.~1, 20--27.
+Bull. Aust. Math. Soc. \textbf{90} (2014), no.~1, 20--27, \url{https://doi.org/10.1017/S0004972713000981}.
 
 \bibitem{Terai2014JNT}
 N.~Terai,
 \emph{On Je\'smanowicz' conjecture concerning primitive Pythagorean triples},
-J. Number Theory \textbf{141} (2014), 316--323.
+J. Number Theory \textbf{141} (2014), 316--323, \url{https://doi.org/10.1016/j.jnt.2014.02.009}.
 
 \bibitem{Xie-Eisenstein}
 W.~Xie,
@@ -550,7 +552,7 @@ Hexagon preprint \texttt{hexagon:2612.07282} (2026); Palomar Registry \texttt{PA
 \bibitem{YuanWang1998}
 P.~Yuan and J.~Wang,
 \emph{On the Diophantine equation $x^2 + b^y = c^z$},
-Acta Arith. \textbf{84} (1998), no.~2, 145--147.
+Acta Arith. \textbf{84} (1998), no.~2, 145--147, \url{https://doi.org/10.4064/aa-84-2-145-147}.
 
 \end{thebibliography}}
 

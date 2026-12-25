@@ -7,9 +7,11 @@ Cross-checks:
   1. Universal exponent lock y == z == 2 (mod 4) and uniqueness across 57,302
      primitive Pythagorean triples with c == 5 (mod 8) up to c <= 720,000.
   2. RadicalNonDegenerate density (57,256 / 57,302 = 99.920%) and 0 exceptions
-     for all omega(b) <= 2 (b = p^alpha * q^beta) and cross-coprime composite
-     hypotenuses c = q1^gamma1 * q2^gamma2 with arbitrary omega(b).
-  3. Unconditional z = 6 Fermat-Pell descent 3*v^2 - u^2 = 2 => u*v == +-1 (mod 8).
+     for all omega(b) <= 2 (b = p^alpha * q^beta) and Gaussian-product legs
+     b = |(u1^2-v1^2)(u2^2-v2^2) - (2*u1*v1)(2*u2*v2)| of cross-coprime
+     composite hypotenuses c = q1^gamma1 * q2^gamma2 (no upper bound on omega(b)).
+  3. Unconditional z = 6 Fermat-Pell descent 3*v^2 - u^2 = 2 => u*v == +-1 (mod 8)
+     excluding z = 6 across all y >= 1 for radical-non-degenerate triples.
   4. BHVLucas4kSpec primitive prime divisor verification on U_{4k}(-2*d0, c)
      for k in {5, 7}.
 """

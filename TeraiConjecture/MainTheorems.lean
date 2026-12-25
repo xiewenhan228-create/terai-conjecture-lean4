@@ -7,7 +7,7 @@ module
   combining:
     - Theorem 2.1 (`terai_parity_lock_5mod8`, unconditional)
     - Theorem 3.1 (`terai_diagonal_lucas_reduction`, unconditional)
-    - Theorem 3.2 (`y = 2`, `z = 2`, `z = 6` unconditional resolutions)
+    - Proposition 3.2 (`y = 2`, `z = 2`, and `z = 6` under `RadicalNonDegenerate b c`, unconditional)
     - Radical family discharges (`RadicalFamilies.lean`, unconditional)
     - `BHVLucas4kSpec` (the specialized Bilu-Hanrot-Voutier 2001 primitive prime divisor
       property for imaginary-quadratic integer Lucas sequences `U_{4k}(-2 d₀, c)` at
@@ -135,11 +135,11 @@ theorem terai_omega_b_le_two
   terai_master_radical_criterion hBHV hppt hc5
     (radical_nondegenerate_omega_b_le_two hppt hp hq hα hb_eq) hx hy hz
 
-/-- **Theorem 1.3 (Composite Two-Prime-Power Hypotenuse `ω(c) = 2` with Unbounded `ω(b)`)**:
+/-- **Theorem 1.3 (Composite Hypotenuse `c = q₁^{γ₁} * q₂^{γ₂}` with No Upper Bound on `ω(b)`)**:
     Assume `BHVLucas4kSpec`. Let `(a, b, c)` be any primitive Pythagorean triple with
     `c = q₁^{γ₁} * q₂^{γ₂} ≡ 5 (mod 8)` (`q₁ ≠ q₂` odd primes, `u₁² + v₁² = q₁^{γ₁}`,
-    `u₂² + v₂² = q₂^{γ₂}` primitive, `b = |(u₁² - v₁²)(u₂² - v₂²) - 4 u₁ v₁ u₂ v₂|`,
-    `gcd(u₁² - v₁², u₂ v₂) = 1`, `gcd(u₂² - v₂², u₁ v₁) = 1`, `ω(b)` unbounded).
+    `u₂² + v₂² = q₂^{γ₂}` primitive, `b = |(u₁² - v₁²)(u₂² - v₂²) - (2 u₁ v₁)(2 u₂ v₂)|`,
+    `gcd(u₁² - v₁², u₂ v₂) = 1`, `gcd(u₂² - v₂², u₁ v₁) = 1`, no upper bound on `ω(b)`).
     Then `x² + b^y = c^z ↔ (x = a ∧ y = 2 ∧ z = 2)`. -/
 theorem terai_composite_c_unbounded_omega_b
     (hBHV : BHVLucas4kSpec) {a b c q1 q2 γ1 γ2 u1 v1 u2 v2 x y z : Nat}
@@ -162,7 +162,7 @@ theorem terai_composite_c_unbounded_omega_b
     (radical_nondegenerate_two_prime_power_hypotenuse hq1 hq2 hq12 hq1_odd hq2_odd hγ1 hγ2
       hv1 hvu1 hcop1 hsq1 hv2 hvu2 hcop2 hsq2 hcross1 hcross2 hb_def hc_def) hx hy hz
 
-/-- **Corollary 1.4 (Prime-Power Hypotenuse `c = q^γ ≡ 5 (mod 8)` with Unbounded `ω(b)`)**:
+/-- **Corollary 1.4 (Prime-Power Hypotenuse `c = q^γ ≡ 5 (mod 8)`, No Upper Bound on `ω(b)`)**:
     Assume `BHVLucas4kSpec`. Let `(a, b, c)` be any primitive Pythagorean triple with
     `c = q^γ ≡ 5 (mod 8)` (`q` prime, `γ ≥ 1`, `ω(b)` arbitrary).
     Then `x² + b^y = c^z ↔ (x = a ∧ y = 2 ∧ z = 2)`. -/
