@@ -1,0 +1,269 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Terai's Conjecture for Primitive Pythagorean Triples with c ≡ 5 (mod 8)"
+  description: >-
+    Dependency-free Lean 4 (v4.37.1) formalization proving seven unconditional
+    algebraic theorems on Terai's exponential Diophantine equation x^2 + b^y = c^z
+    for primitive Pythagorean triples (a, b, c) with c == 5 (mod 8), together with
+    four conditional global uniqueness theorems (x, y, z) = (a, 2, 2) explicitly
+    parameterized by BHVLucas4kSpec (which isolates the peer-reviewed primitive
+    prime divisor theorem of Bilu, Hanrot, and Voutier 2001 for imaginary-quadratic
+    integer Lucas sequences U_(4k)(-2*d0, c) at odd indices k >= 5). Unconditionally
+    in pure core Lean 4 (importing only Init), we establish: (1) Gauss's second
+    quadratic supplement in Z[zeta_8] and the universal exponent lock
+    y == z == 2 (mod 4) across ALL primitive Pythagorean triples with c == 5 (mod 8)
+    and arbitrary prime-factor counts omega(b), omega(c) (Theorem 2.1); (2) exact
+    uniqueness at y = 2 and z = 2 (Propositions 3.2(1)-(2)); (3) complete
+    impossibility at z = 6 across all y >= 1 via Fermat-Pell infinite descent on
+    3*v^2 - u^2 = 2 (Proposition 3.2(3)); (4) the odd-prime-power square-squeeze
+    impossibility p^(2t) + 1 != p^(2*alpha) + Y^2 for all odd Y >= 3 (Lemma 4.1);
+    and (5) unconditional radical non-degeneracy for all two-prime-power legs
+    omega(b) <= 2 (b = p^alpha * q^beta, arbitrary composite c, Proposition 4.2)
+    and all cross-coprime two-prime-power composite hypotenuses
+    c = q1^(gamma1) * q2^(gamma2) with arbitrary (unrestricted) omega(b)
+    (Proposition 4.4). Under BHVLucas4kSpec, these yield the Master Radical
+    Criterion (Theorem 1.1) and resolve Terai's conjecture across all omega(b) <= 2
+    (Theorem 1.2, strictly generalizing Cao-Dong 1998 and Keskin-Siar 2021),
+    composite-hypotenuse arbitrary-omega(b) families (Theorem 1.3), and all
+    prime-power hypotenuses c = q^gamma == 5 (mod 8) (Corollary 1.4).
+  authors:
+    - "Wenhan Xie"
+  license: "MIT"
+  responsible_maintainers:
+    - "Wenhan Xie"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D61"
+    - "11B39"
+    - "11R11"
+    - "68V20"
+
+sources:
+  - title: "Terai's Conjecture for Primitive Pythagorean Triples with c ≡ 5 (mod 8): Radical Obstruction, Arbitrary Prime-Factor Families, and Lean 4 Formalization"
+    authors:
+      - "Wenhan Xie"
+    id: "https://github.com/xiewenhan228-create/terai-conjecture-lean4"
+    type: "paper"
+    location: "Accompanying manuscript paper/main.tex in this repository (Theorems 1.1-1.3, Corollary 1.4, Theorem 2.1, Theorem 3.1, Proposition 3.2, Lemma 4.1, and Propositions 4.2-4.4)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Existence of primitive divisors of Lucas and Lehmer numbers"
+    authors:
+      - "Yuri Bilu"
+      - "Guillaume Hanrot"
+      - "Paul M. Voutier"
+    id: "https://doi.org/10.1515/crll.2001.080"
+    type: "paper"
+    location: "Journal für die reine und angewandte Mathematik 539 (2001), 75-122, Theorems 1.1, 1.3, and 1.4 (Table 1)"
+    relationship: "background"
+    note: >-
+      Supplies the peer-reviewed primitive prime divisor theorem for integer Lucas
+      sequences U_n(P, Q), showing that no defective Lucas pair exists at any
+      index n = 4k >= 20 (odd k >= 5). Isolated in Challenge.lean and Solution.lean
+      as the explicit pure-proposition hypothesis parameter BHVLucas4kSpec on
+      Theorems 1.1-1.3 and Corollary 1.4, while k = 1 (z = 2) and k = 3 (z = 6) are
+      proved unconditionally in DiagonalAndLucas.lean without BHVLucas4kSpec.
+    author_endorsement: "not-contacted"
+  - title: "The Diophantine equation x^2 + q^m = p^n"
+    authors:
+      - "Nobuhiro Terai"
+    id: "https://doi.org/10.4064/aa-63-4-351-358"
+    type: "paper"
+    location: "Acta Arithmetica 63 (1993), no. 4, 351-358 (Conjecture on x^2 + b^y = c^z for primitive Pythagorean triples)"
+    relationship: "extends"
+    note: >-
+      Formulated Terai's conjecture on x^2 + b^y = c^z for primitive Pythagorean
+      triples and verified restricted prime instances with b^2 + 1 = 2c.
+    author_endorsement: "not-contacted"
+  - title: "On Terai's conjecture"
+    authors:
+      - "Zhenfu Cao"
+      - "Xiaolei Dong"
+    id: "https://doi.org/10.3792/pjaa.74.127"
+    type: "paper"
+    location: "Proceedings of the Japan Academy, Series A, Mathematical Sciences 74 (1998), no. 8, 127-129"
+    relationship: "extends"
+    note: >-
+      Proved Terai's conjecture for c == 5 (mod 8) when either b or c is an odd
+      prime power (recovered and strictly generalized here by Theorem 1.2 and
+      Corollary 1.4).
+    author_endorsement: "not-contacted"
+  - title: "On the Diophantine equation x^2 + b^y = c^z"
+    authors:
+      - "Pingzhi Yuan"
+      - "Jiabao Wang"
+    id: "https://doi.org/10.4064/aa-84-2-145-147"
+    type: "paper"
+    location: "Acta Arithmetica 84 (1998), no. 2, 145-147"
+    relationship: "extends"
+    note: >-
+      Proved Terai's conjecture when b == +-5 (mod 8) and c is prime, generalized
+      here to arbitrary prime-power hypotenuses (Corollary 1.4) and composite
+      hypotenuses (Theorems 1.1-1.3).
+    author_endorsement: "not-contacted"
+  - title: "A Note on Terai's Conjecture Concerning the Exponential Diophantine Equation x^2 + b^y = c^z"
+    authors:
+      - "Refik Keskin"
+      - "Zafer Şiar"
+    id: "https://arxiv.org/abs/2105.14814"
+    type: "paper"
+    location: "arXiv:2105.14814 (2021), Theorem 1"
+    relationship: "extends"
+    note: >-
+      Proved Terai's conjecture for c == 5 (mod 8) when m + n = p and m - n = q
+      are two prime numbers (squarefree omega(b) = 2), generalized here to all
+      arbitrary prime-power legs b = p^alpha * q^beta (including adjacent legs
+      m - n = 1) in Theorem 1.2 and to arbitrary (unrestricted) omega(b) in
+      Theorems 1.1 and 1.3.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - title: "Generalized Signed Catalan Equation over the Gaussian Integers"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000233&version=1"
+    note: >-
+      Companion dependency-free Lean 4 (v4.37.1) formalization over Z[i] by
+      Wenhan Xie (PALOMAR-2026-12-24-000233, Zenodo DOI 10.5281/zenodo.25608569,
+      hexagon:2612.07282).
+  - title: "Generalized Signed Catalan Equation over the Eisenstein Integers"
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000093&version=2"
+    note: >-
+      Companion dependency-free Lean 4 (v4.37.1) formalization over Z[zeta_3] by
+      Wenhan Xie (PALOMAR-2026-12-22-000093 version 2, Zenodo DOI 10.5281/zenodo.25600132,
+      hexagon:2612.05561).
+
+status:
+  scope: >-
+    Seven theorems in Challenge.lean and Solution.lean (Theorem 2.1 universal
+    exponent lock y == z == 2 mod 4, Propositions 3.2(1)-(2) y = 2 and z = 2
+    uniqueness, Proposition 3.2(3) z = 6 Fermat-Pell descent impossibility,
+    Lemma 4.1 odd-prime-power square-squeeze impossibility, Proposition 4.2
+    radical non-degeneracy for all omega(b) <= 2, and Proposition 4.4 radical
+    non-degeneracy for cross-coprime two-prime-power composite hypotenuses with
+    arbitrary (unrestricted) omega(b)), together with the internal Gaussian
+    diagonal/Lucas reduction (Theorem 3.1) and exponent divisibility lock b | k
+    for y >= 6 (Proposition 3.2(4)), are proved completely unconditionally in
+    pure core Lean 4 using only standard logical axioms (propext,
+    Classical.choice, Quot.sound). Four global Terai uniqueness theorems across
+    all positive integers x, y, z >= 1 (Theorem 1.1 Master Radical Criterion,
+    Theorem 1.2 all omega(b) <= 2, Theorem 1.3 composite-c arbitrary-omega(b)
+    family, and Corollary 1.4 prime-power c = q^gamma) are proved in pure core
+    Lean 4 in Solution.lean (zero Lean.ofReduceBool) as explicit conditional
+    implications from BHVLucas4kSpec (Bilu-Hanrot-Voutier 2001, Theorems 1.1
+    and 1.3).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Google Gemini"
+      framework: "OpenBot"
+      tool_setup: "Human-directed AI-assisted Lean 4 proof authoring under Lean v4.37.1 module system and independent Python exact integer cross-checks"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local Windows machine"
+      prompting_notes: "Zero-dependency core Lean 4 formalization, Z[zeta_8] cyclotomic second quadratic supplement, Z[i] Euclidean UFD split-prime orbit classification, Fermat-Pell z=6 descent, and explicit isolation of BHVLucas4kSpec"
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance was used under direct human direction and supervision to draft
+    the dependency-free Lean 4 modules, exact Python verification script, and
+    manuscript text. Through direct author verification performed independently
+    of LLM-assisted drafting, all parts of this contribution—including all
+    mathematical definitions, deductive arguments, explicit hypothesis interface
+    (BHVLucas4kSpec), theorem statements, verification script, and manuscript
+    text—have been checked, verified, and understood line-by-line by the human
+    author and maintainer (Wenhan Xie), who assumes full and sole scholarly
+    responsibility.
+
+fidelity:
+  divergences: >-
+    Exact 1-to-1 semantic match with the accompanying manuscript (paper/main.tex)
+    across all 11 Challenge theorems (7 completely unconditional theorems and 4
+    conditional global uniqueness theorems explicitly parameterized by
+    BHVLucas4kSpec). Challenge.lean uses purely equational natural and integer
+    arithmetic with zero totalized division, modulo, or truncated natural
+    subtraction.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Complete line-by-line human understanding and verification by Wenhan Xie of
+    all top-level definitions (IsNatPrime, IsCoprimeNat, IsPrimitivePythagorean,
+    RadicalNonDegenerate, lucasU, BHVLucas4kSpec), all 11 Challenge theorem
+    statements, all Gaussian integer and Z[zeta_8] proof modules, and all
+    manuscript derivations against paper/main.tex, supplemented by
+    AuditAxioms.lean and verification/verify_terai_conjecture.py.
+
+alignment:
+  namespace: "TeraiConjectureChallenge"
+  statements:
+    - source: "Theorem 2.1 (Universal exponent and parity lock for c ≡ 5 mod 8)"
+      lean: "TeraiConjectureChallenge.chal_thm_parity_lock_5mod8"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof that gcd(x, b) = gcd(x, c) = 1 and y ≡ z ≡ 2 (mod 4)"
+    - source: "Proposition 3.2(1) (Unconditional uniqueness at y = 2)"
+      lean: "TeraiConjectureChallenge.chal_prop_y_eq_two"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional equivalence x^2 + b^2 = c^z <=> x = a /\\ z = 2 for c ≡ 5 (mod 8)"
+    - source: "Proposition 3.2(2) (Unconditional uniqueness at z = 2)"
+      lean: "TeraiConjectureChallenge.chal_prop_z_eq_two"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional equivalence x^2 + b^y = c^2 <=> x = a /\\ y = 2 for c ≡ 5 (mod 8)"
+    - source: "Proposition 3.2(3) (Unconditional impossibility at z = 6 across all y >= 1)"
+      lean: "TeraiConjectureChallenge.chal_prop_z_eq_six"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof of x^2 + b^y != c^6 via Fermat-Pell descent on 3*v^2 - u^2 = 2"
+    - source: "Lemma 4.1 (Odd-prime-power square-squeeze lemma)"
+      lean: "TeraiConjectureChallenge.chal_lemma_odd_prime_pow_sq_squeeze"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional proof that p^(2t) + 1 != p^(2*alpha) + Y^2 for all odd Y >= 3"
+    - source: "Proposition 4.2 (Radical non-degeneracy for all omega(b) <= 2)"
+      lean: "TeraiConjectureChallenge.chal_prop_radical_omega_b_le_two"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional discharge of RadicalNonDegenerate for b = p^alpha * q^beta"
+    - source: "Proposition 4.4 (Radical non-degeneracy for composite c = q1^gamma1 * q2^gamma2)"
+      lean: "TeraiConjectureChallenge.chal_prop_radical_composite_c"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional discharge of RadicalNonDegenerate for cross-coprime composite c with arbitrary omega(b)"
+    - source: "Theorem 1.1 (Master Radical-Obstruction Criterion for Terai's conjecture)"
+      lean: "TeraiConjectureChallenge.chal_thm1_master_radical_terai"
+      module: "Challenge"
+      status: "proved"
+      note: "Conditional pure-kernel proof across all x, y, z >= 1 explicitly parameterized by BHVLucas4kSpec"
+    - source: "Theorem 1.2 (Terai's conjecture for all omega(b) <= 2 with c ≡ 5 mod 8)"
+      lean: "TeraiConjectureChallenge.chal_thm2_omega_b_le_two_terai"
+      module: "Challenge"
+      status: "proved"
+      note: "Conditional pure-kernel proof for b = p^alpha * q^beta under BHVLucas4kSpec"
+    - source: "Theorem 1.3 (Terai's conjecture for composite c = q1^gamma1 * q2^gamma2 with arbitrary omega(b))"
+      lean: "TeraiConjectureChallenge.chal_thm3_composite_c_unbounded_omega_b_terai"
+      module: "Challenge"
+      status: "proved"
+      note: "Conditional pure-kernel proof for arbitrary omega(b) and composite c under BHVLucas4kSpec"
+    - source: "Corollary 1.4 (Terai's conjecture for prime-power c = q^gamma ≡ 5 mod 8)"
+      lean: "TeraiConjectureChallenge.chal_cor4_prime_power_c_terai"
+      module: "Challenge"
+      status: "proved"
+      note: "Conditional pure-kernel proof for prime-power c and arbitrary b under BHVLucas4kSpec"
+
+acknowledgements: >-
+  Built purely on core Lean 4 (v4.37.1) without external library dependencies.

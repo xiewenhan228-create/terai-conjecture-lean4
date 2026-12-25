@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TeraiConjectureChallenge.chal_thm_parity_lock_5mod8",
+    "TeraiConjectureChallenge.chal_prop_y_eq_two",
+    "TeraiConjectureChallenge.chal_prop_z_eq_two",
+    "TeraiConjectureChallenge.chal_prop_z_eq_six",
+    "TeraiConjectureChallenge.chal_lemma_odd_prime_pow_sq_squeeze",
+    "TeraiConjectureChallenge.chal_prop_radical_omega_b_le_two",
+    "TeraiConjectureChallenge.chal_prop_radical_composite_c",
+    "TeraiConjectureChallenge.chal_thm1_master_radical_terai",
+    "TeraiConjectureChallenge.chal_thm2_omega_b_le_two_terai",
+    "TeraiConjectureChallenge.chal_thm3_composite_c_unbounded_omega_b_terai",
+    "TeraiConjectureChallenge.chal_cor4_prime_power_c_terai"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

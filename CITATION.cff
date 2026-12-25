@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or mathematical proof suite, please cite it as below."
+type: software
+title: "Terai's Conjecture for Primitive Pythagorean Triples with c ≡ 5 (mod 8): Radical Obstruction, Arbitrary Prime-Factor Families, and Lean 4 Formalization"
+version: 1.0.0
+date-released: 2026-12-25
+license: MIT
+authors:
+  - family-names: "Xie"
+    given-names: "Wenhan"
+    email: "xiewenhan228@gmail.com"
+    orcid: "https://orcid.org/0009-0003-1037-3361"
+    affiliation: "Independent Researcher, Langfang, Hebei, China"
+repository-code: "https://github.com/xiewenhan228-create/terai-conjecture-lean4"
+keywords:
+  - "Terai conjecture"
+  - "exponential Diophantine equations"
+  - "primitive Pythagorean triples"
+  - "Gaussian integers"
+  - "Lucas sequences"
+  - "Lean 4 formalization"
